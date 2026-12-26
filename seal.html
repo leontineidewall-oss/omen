@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>omen · seal a call</title><meta name="description" content="Write a call, lock it to a future drand round in your browser, sign it, post it. Nobody can read it before that round."><meta name="theme-color" content="#060307">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="icon" href="/favicon.png?v=1" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta property="og:title" content="omen · seal a call"><meta property="og:description" content="Write a call, lock it to a future drand round in your browser, sign it, post it. Nobody can read it before that round."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/omen.css?v=1">
+<script src="/assets/js/config.js?v=1"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three.module.js","three/addons/":"/assets/vendor/addons/"}}</script>
+</head><body data-s="seal">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<header class="top"><a class="wm" href="/" aria-label="omen"><i></i>omen</a>
+<nav class="links"><a href="/">Home</a><a href="/seal">Seal a call</a><a href="/board">Board</a><a href="/docs">Docs</a></nav>
+<div class="rt"><span class="pill"><i class="dot" id="nd"></i>round <b id="nr">—</b></span><button class="btn sm" id="conn">connect</button></div><div class="prog"></div></header>
+<main class="app"><div class="wrap">
+  <div class="eyb rv"><b>seal</b> write · lock · post</div>
+  <h2 class="rv" style="margin-bottom:34px">Seal a call.</h2>
+  <div class="grid2" style="max-width:1100px">
+    <div class="card rv">
+      <div class="k">01 · your call</div>
+      <textarea class="inp" id="txt" maxlength="140" placeholder="$XYZ 10x by march" style="margin-top:10px"></textarea><div class="count"><span id="n">0</span>/140</div>
+      <div class="k" style="margin-top:14px">02 · opens in</div>
+      <div class="chips" id="chips"><button class="chip" data-h="1">1 hour</button><button class="chip" data-h="24">1 day</button><button class="chip on" data-h="168">7 days</button><button class="chip" data-h="720">30 days</button><button class="chip" data-h="2160">90 days</button><button class="chip" data-h="0">pick a date</button></div>
+      <input class="inp" id="when" type="datetime-local" style="margin-top:10px" hidden>
+      <div class="out" id="at">—</div>
+      <div class="row"><button class="btn rb" id="go" disabled>Seal it</button><span class="note" id="gn">sealed in this browser. the text never leaves it.</span></div>
+    </div>
+    <div class="card rv" id="res">
+      <div class="k">03 · the sealed call</div>
+      <pre class="ct" id="ct" style="margin-top:10px">nothing sealed yet</pre>
+      <div class="kv"><span>round</span><b id="r1">—</b></div><div class="kv"><span>opens</span><b id="r2">—</b></div><div class="kv"><span>sha-256</span><b id="r3" style="font-size:11px">—</b></div>
+      <div class="row"><button class="btn sm" id="cp" disabled>copy</button><button class="btn sm" id="dl" disabled>download .age</button><button class="btn sm p" id="post" disabled>sign and post to the board</button></div>
+      <div class="note" id="pn">keep the sealed text. it opens on its round with or without this site.</div>
+    </div>
+  </div>
+  <div class="eyb rv" style="margin-top:90px"><b>open</b> any sealed call</div>
+  <h2 class="rv" style="margin-bottom:30px">Open a call.</h2>
+  <div class="card rv" style="max-width:1100px"><div class="k">paste a sealed call</div>
+    <textarea class="inp mono" id="oin" style="margin-top:10px;font:500 12px/1.55 var(--mo);min-height:150px" placeholder="-----BEGIN AGE ENCRYPTED FILE-----"></textarea>
+    <div class="row"><button class="btn" id="ogo" disabled>Open it</button><span class="note" id="on">—</span></div>
+    <div class="opened" id="oout" hidden></div></div>
+</div></main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>omen</a><span>Sealed calls on Solana.</span><span>time by drand quicknet · <span id="utc">--:--:--</span> UTC</span><span class="sp"><a href="/seal">seal</a><a href="/board">board</a><a href="/docs">docs</a></span></div></footer>
+<button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term" id="term"><div class="wt"><i></i><i></i><i></i><span>omen@drand:~</span><span class="rr">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><div class="toast" id="toast"></div>
+<script type="module" src="/assets/js/seal.js?v=1"></script>
+</body></html>

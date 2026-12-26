@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>omen · docs</title><meta name="description" content="OMEN(7): how sealed calls work, what's public, what stays hidden, and the honest limits."><meta name="theme-color" content="#060307">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="icon" href="/favicon.png?v=1" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta property="og:title" content="omen · docs"><meta property="og:description" content="OMEN(7): how sealed calls work, what's public, what stays hidden, and the honest limits."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/omen.css?v=1">
+<script src="/assets/js/config.js?v=1"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three.module.js","three/addons/":"/assets/vendor/addons/"}}</script>
+</head><body data-s="wide">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<header class="top"><a class="wm" href="/" aria-label="omen"><i></i>omen</a>
+<nav class="links"><a href="/">Home</a><a href="/seal">Seal a call</a><a href="/board">Board</a><a href="/docs">Docs</a></nav>
+<div class="rt"><span class="pill"><i class="dot" id="nd"></i>round <b id="nr">—</b></span><button class="btn sm" id="conn">connect</button></div><div class="prog"></div></header>
+<main class="app"><div class="wrap" style="max-width:900px">
+  <div class="eyb rv"><b>OMEN(7)</b> sealed calls</div>
+  <h2 class="rv" style="margin-bottom:40px">The manual.</h2>
+  <div class="card rv doc">
+<h3>NAME</h3><p>omen · seal a call to a future drand round. Nobody can read it before that round. Anyone can read it after.</p>
+<h3>THE CLOCK</h3><p>drand quicknet, run by the League of Entropy. A new round every 3 seconds since genesis at 2023-08-23 15:09:27 UTC.</p>
+<pre class="ct">chain    52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971
+scheme   bls-unchained-g1-rfc9380
+round    floor((t - 1692803367) / 3) + 1</pre>
+<h3>SEQUENCE</h3>
+<pre class="ct">YOU                    BROWSER                 OMEN                 DRAND
+ |  write call            |                       |                     |
+ |----------------------->|                       |                     |
+ |                        |  tlock encrypt to R   |                     |
+ |                        |  (chain public key)   |                     |
+ |  sign sha256 + R       |                       |                     |
+ |<-----------------------|                       |                     |
+ |                        |  ct + wallet + sig    |                     |
+ |                        |---------------------->|  check R, sig, dup  |
+ |                        |                       |  store on the board |
+ |         . . . time passes until round R is signed . . .              |
+ |                        |  get beacon R         |                     |
+ |                        |-------------------------------------------->|
+ |                        |  signature = the key  |                     |
+ |                        |  decrypt, show call   |                     |</pre>
+<h3>WHAT STAYS HIDDEN</h3><p>The text of a call, until its round. Not the team, not the server and not you can read it early: the key for round R doesn't exist until the drand network signs R.</p>
+<h3>WHAT IS PUBLIC</h3><p>That a call exists, the wallet that signed it, its SHA-256, the round it opens at and when it was posted.</p>
+<h3>THE BOARD CHECKS</h3><p>The sealed text parses as a tlock file for quicknet. Its round is at least an hour and at most two years ahead. The wallet's ed25519 signature over <span class="mono r">omen:v1:&lt;sha256&gt;:&lt;round&gt;</span> verifies. The same call can't be posted twice.</p>
+<h3>OPENING ELSEWHERE</h3><p>A sealed call is a standard age file with a tlock stanza. Any tlock tool for quicknet opens it once its round is signed, with or without this site.</p>
+<h3>HONEST LIMITS</h3><p>A sealed call proves when it was made, not that it was right. Someone can seal many calls and only show the one that lands: on the board every call from a wallet stays visible, so check the whole wallet. If drand stopped, calls sealed to later rounds would stay sealed. The board's store is run by OMEN; the cryptography isn't.</p>
+<h3>$OMEN</h3><p>At launch, posting to the board costs $OMEN: 80% burned, 20% to the treasury. Sealing in the browser stays free. Not financial advice.</p>
+<h3>API</h3><pre class="ct">GET  /api/omen?a=calls    the board
+GET  /api/omen?a=config   launch, board, chain
+GET  /api/omen?a=slot     solana slot
+GET  /api/omen?a=sol      SOL price (Jupiter)
+POST /api/omen?a=post     { ct, wallet, sig }</pre>
+  </div>
+</div></main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>omen</a><span>Sealed calls on Solana.</span><span>time by drand quicknet · <span id="utc">--:--:--</span> UTC</span><span class="sp"><a href="/seal">seal</a><a href="/board">board</a><a href="/docs">docs</a></span></div></footer>
+<button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term" id="term"><div class="wt"><i></i><i></i><i></i><span>omen@drand:~</span><span class="rr">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><div class="toast" id="toast"></div>
+<script type="module" src="/assets/js/page.js?v=1"></script>
+</body></html>
