@@ -2,11 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>omen · seal a call</title><meta name="description" content="Write a call, lock it to a future drand round in your browser, sign it, post it. Nobody can read it before that round."><meta name="theme-color" content="#060307">
-<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="icon" href="/favicon.png?v=1" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon.png?v=2" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta property="og:title" content="omen · seal a call"><meta property="og:description" content="Write a call, lock it to a future drand round in your browser, sign it, post it. Nobody can read it before that round."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/omen.css?v=1">
-<script src="/assets/js/config.js?v=1"></script>
+<link rel="stylesheet" href="/assets/css/omen.css?v=2">
+<script src="/assets/js/config.js?v=2"></script>
 <script type="importmap">{"imports":{"three":"/assets/vendor/three.module.js","three/addons/":"/assets/vendor/addons/"}}</script>
 </head><body data-s="seal">
 <canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
@@ -30,7 +30,7 @@
       <div class="k">03 · the sealed call</div>
       <pre class="ct" id="ct" style="margin-top:10px">nothing sealed yet</pre>
       <div class="kv"><span>round</span><b id="r1">—</b></div><div class="kv"><span>opens</span><b id="r2">—</b></div><div class="kv"><span>sha-256</span><b id="r3" style="font-size:11px">—</b></div>
-      <div class="row"><button class="btn sm" id="cp" disabled>copy</button><button class="btn sm" id="dl" disabled>download .age</button><button class="btn sm p" id="post" disabled>sign and post to the board</button></div>
+      <div class="row"><button class="btn sm" id="cp" disabled>copy</button><button class="btn sm" id="dl" disabled>download .age</button><button class="btn sm" id="rc" disabled>save receipt</button><button class="btn sm" id="sx" disabled>post on X</button><button class="btn sm p" id="post" disabled>sign and post to the board</button></div>
       <div class="note" id="pn">keep the sealed text. it opens on its round with or without this site.</div>
     </div>
   </div>
@@ -43,5 +43,5 @@
 </div></main>
 <footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>omen</a><span>Sealed calls on Solana.</span><span>time by drand quicknet · <span id="utc">--:--:--</span> UTC</span><span class="sp"><a href="/seal">seal</a><a href="/board">board</a><a href="/docs">docs</a></span></div></footer>
 <button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term" id="term"><div class="wt"><i></i><i></i><i></i><span>omen@drand:~</span><span class="rr">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><div class="toast" id="toast"></div>
-<script type="module" src="/assets/js/seal.js?v=1"></script>
+<script type="module" src="/assets/js/seal.js?v=2"></script>
 </body></html>
