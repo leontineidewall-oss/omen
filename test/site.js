@@ -34,7 +34,7 @@ srv.listen(4511, async () => {
   // ---- browser
   const B = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const page = async (path, o) => { o = o || {}; const ctx = await B.newContext({ viewport: o.vp || { width: 1440, height: 900 }, deviceScaleFactor: 1, isMobile: !!o.mobile });
-    await ctx.route(/drand\.(sh|cloudflare\.com)/, rt => { const r = roundAt(Date.now()); rt.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ round: r, randomness: crypto.createHash("sha256").update("r" + r).digest("hex"), signature: "00" }) }); });
+    await ctx.route(/drand\.(sh|cloudflare\.com)/, rt => { const m = rt.request().url().match(/public\/(\d+)$/), r = m ? +m[1] : roundAt(Date.now()); rt.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ round: r, randomness: crypto.createHash("sha256").update("r" + r).digest("hex"), signature: "00" }) }); });
     const p = await ctx.newPage(); p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
     await p.goto(U + path, { waitUntil: "load" }); await p.waitForTimeout(o.wait || 2500); return p; };
   let p = await page("/?nointro"); 
@@ -42,12 +42,17 @@ srv.listen(4511, async () => {
   t(/round [\d,]+ · signed/.test(await p.textContent("#hlive")), "home: live pill reads drand");
   t(/^[\d,]+$/.test(await p.textContent("#c1")) && /s$/.test(await p.textContent("#c2")), "home: round and next-round cells");
   await p.waitForTimeout(1500); t((await p.textContent("#c3")).replace(/,/g, "") === "391234567" && (await p.textContent("#c4")) === "$123.45", "home: slot and SOL from the API");
-  t((await p.$$eval("main section", s => s.map(x => x.id))).join() === "top,why,how,clock,board,rules,faq,end", "home: every section in order");
+  t((await p.$$eval("main section", s => s.map(x => x.id))).join() === "top,why,live,how,clock,board,rules,faq,end", "home: every section in order");
   t(/round [\d,]+/.test(await p.textContent("#co")), "home: date → round converter");
   await p.fill("#cr", "37018612"); t(/2027-03-01 00:00 UTC/.test(await p.textContent("#cro")), "home: round 37,018,612 is 2027-03-01 00:00 UTC");
-  for (const id of ["why", "how", "clock", "board", "rules", "end"]) { await p.evaluate(i => { document.getElementById(i).scrollIntoView(); window.scrollBy(0, -40); }, id); await p.waitForTimeout(1600); await p.screenshot({ path: OUT + "/home-" + id + ".png" }); }
+  for (const id of ["why", "live", "how", "clock", "board", "rules", "end"]) { await p.evaluate(i => { document.getElementById(i).scrollIntoView(); window.scrollBy(0, -40); }, id); await p.waitForTimeout(1600); await p.screenshot({ path: OUT + "/home-" + id + ".png" }); }
   const bt = await p.textContent("#calls"); t((await p.$$(".call")).length === 2 && /couldn't open|opening/.test(bt), "home: board lists calls; a past one tries to open " + bt.slice(0, 300));
   t(await p.evaluate(() => document.body.dataset.s) === "close", "home: world follows the sections");
+  t(await p.$eval("#lit", e => e.classList.contains("ed")), "why: the posted call gets edited");
+  t((await p.$$("#bs div")).length === 6 && /^[\d,]+/.test(await p.textContent("#bs div b")), "clock: strip of the last six rounds");
+  await p.evaluate(() => document.getElementById("live").scrollIntoView()); await p.waitForTimeout(800); await p.click("#dgo"); await p.waitForFunction(() => /BEGIN AGE/.test(document.querySelector("#dc").textContent), null, { timeout: 15000 });
+  const dct = await p.textContent("#dc"), dr = L.readCall(dct), lr = +(await p.textContent("#c1")).replace(/,/g, ""); t(dr && dr.round >= lr + 9 && dr.round <= lr + 11, "live: sealed ten rounds ahead to the real round");
+  t(+(await p.textContent("#dn")) >= 8, "live: counts rounds down"); await p.waitForTimeout(1200); await p.screenshot({ path: OUT + "/home-live2.png" });
   await p.evaluate(() => document.activeElement.blur()); await p.keyboard.press("/"); await p.waitForTimeout(300); await p.keyboard.type("when 37018612"); await p.keyboard.press("Enter"); await p.waitForTimeout(200); t(/2027-03-01 00:00 UTC/.test(await p.textContent("#tout")), "terminal: when <round>");
   await p.close();
   // intro
@@ -61,6 +66,7 @@ srv.listen(4511, async () => {
   const sct = await p.textContent("#ct"), sr = L.readCall(sct); t(sr && Math.abs(sr.round - want) <= 2, "seal: sealed to the round a day ahead");
   t(sr && (await p.textContent("#r3")) === sr.sha, "seal: the page's sha-256 matches the server's");
   t(!(await p.$eval("#post", b => b.disabled)), "seal: post enabled when the board is live");
+  const dlp = p.waitForEvent("download"); await p.click("#rc"); const dlf = await dlp; await dlf.saveAs(OUT + "/receipt.png"); const rb = fs.readFileSync(OUT + "/receipt.png"); t(rb.length > 50000 && rb.readUInt32BE(16) === 1200, "seal: receipt image 1200 wide");
   await p.fill("#oin", sct); await p.waitForTimeout(200); t(/opens .* in /.test(await p.textContent("#on")) && await p.$eval("#ogo", b => b.disabled), "open: a sealed call shows its countdown");
   await p.fill("#oin", "nope"); await p.waitForTimeout(100); t(/isn't a sealed call/.test(await p.textContent("#on")), "open: refuses junk");
   await p.evaluate(() => scrollTo(0, 0)); await p.fill("#oin", ""); await p.screenshot({ path: OUT + "/seal.png", fullPage: true }); await p.close();
