@@ -18,14 +18,32 @@
   <div class="eyb rv"><b>01</b> post vs seal</div>
   <h2 class="rv">Same call.<br><em>Two receipts.</em></h2>
   <p class="lede rv" style="margin:20px 0 30px">A post can be edited, deleted or screenshotted after the fact. A sealed call can't be any of those.</p>
-  <div class="card rcpt lit rv" style="margin-bottom:14px"><span class="stamp">POSTED</span><h3>A normal call</h3><p>a post, a chat message, a screenshot</p>
+  <div class="card rcpt lit rv" id="lit" style="margin-bottom:14px"><span class="stamp">POSTED</span><h3>A normal call</h3><p>a post, a chat message, a screenshot</p>
+    <div class="post"><span class="pa">@anon · 2h</span><span class="pt"><s>$XYZ 10x by march</s><b>$XYZ to zero, called it</b></span><span class="tag mu pe">edited</span></div>
     <div class="ln2"><span>edit it later</span><span class="tag bad">yes</span></div><div class="ln2"><span>delete it when it's wrong</span><span class="tag bad">yes</span></div><div class="ln2"><span>fake one after the pump</span><span class="tag bad">easy</span></div><div class="ln2"><span>proof it came first</span><span class="tag mu">none</span></div></div>
   <div class="card rcpt sealed rv"><span class="stamp">SEALED</span><h3>A sealed call</h3><p>locked to a drand round, signed by your wallet</p>
+    <div class="post"><span class="pa">your wallet · opens round 37,018,612 · 2027-03-01</span><span class="pt sl">▮▮▮▮▮▮▮▮▮▮▮▮▮▮ sealed</span><span class="tag ok">can't change</span></div>
     <div class="ln2"><span>edit it later</span><span class="tag ok">never</span></div><div class="ln2"><span>delete it</span><span class="tag ok">no</span></div><div class="ln2"><span>read before its round</span><span class="tag ok">nobody</span></div><div class="ln2"><span>proof it came first</span><span class="tag ok">round + wallet signature</span></div></div>
 </div></div></section>
 
+<section class="sec" id="live" data-s="right"><div class="wrap"><div class="half">
+  <div class="eyb rv"><b>02</b> watch one open</div>
+  <h2 class="rv">Seal one.<br><em>Watch it open.</em></h2>
+  <p class="lede rv" style="margin:20px 0 28px">This one is sealed for 30 seconds, right here, to a real drand round. Not even this page can read it until the round is signed.</p>
+  <div class="card rv" id="dcard">
+    <div class="k">your call</div>
+    <div class="row" style="margin-top:8px"><input class="inp" id="dt" maxlength="60" value="Call it now. Prove it later." style="flex:1;min-width:200px"><button class="btn rb" id="dgo">Seal for 30s</button></div>
+    <div class="dlock" id="dl" hidden>
+      <svg class="dring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(246,226,232,.1)" stroke-width="3"/><circle id="dar" cx="60" cy="60" r="52" fill="none" stroke="#ff2e5b" stroke-width="3" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>
+      <div class="dmid"><div class="dbig" id="dn">10</div><div class="k" id="dk">rounds to go</div></div>
+      <div class="dside"><div class="kv"><span>sealed to</span><b id="dr">—</b></div><div class="kv"><span>latest</span><b id="dla">—</b></div><pre class="ct dct" id="dc"></pre></div>
+    </div>
+    <div class="dout" id="do" hidden><div class="k">opened with round <span id="dor">—</span>'s signature</div><div class="opened" id="dot"></div><div class="hex" id="dos"></div></div>
+  </div>
+</div></div></section>
+
 <section class="sec" id="how" data-s="wide"><div class="wrap">
-  <div class="head"><div><div class="eyb rv"><b>02</b> how it works</div><h2 class="rv">Three moves.<br><em>That's a call.</em></h2></div><p class="rv">No server holds a key. The lock is the future signature of drand, a public network of independent operators.</p></div>
+  <div class="head"><div><div class="eyb rv"><b>03</b> how it works</div><h2 class="rv">Three moves.<br><em>That's a call.</em></h2></div><p class="rv">No server holds a key. The lock is the future signature of drand, a public network of independent operators.</p></div>
   <div class="steps">
     <div class="card step rv"><span class="n">01 · write</span><h3>Say it</h3><p>Up to 140 characters. A ticker, a price, a date. Pick when it opens: an hour from now or two years.</p>
       <svg viewBox="0 0 300 70"><rect x="4" y="14" width="292" height="42" rx="9" fill="none" stroke="#cdbcc0" stroke-opacity=".35"/><text x="18" y="40" fill="#f6eee8" font-family="JB" font-size="13">$XYZ 10x by march</text><rect x="168" y="27" width="1.6" height="17" fill="#ff2e5b"/></svg>
@@ -40,23 +58,23 @@
 </div></section>
 
 <section class="sec" id="clock" data-s="right"><div class="wrap"><div class="half">
-  <div class="eyb rv"><b>03</b> the clock</div>
+  <div class="eyb rv"><b>04</b> the clock</div>
   <h2 class="rv">The clock<br><em>is public.</em></h2>
   <p class="lede rv" style="margin:20px 0 28px">drand quicknet, run by the League of Entropy, signs a new round every 3 seconds. Every call is locked to one of them.</p>
   <div class="card rv"><div class="bigr"><small>latest round</small><span id="b1">—</span></div><div class="bar"><i id="b2"></i></div>
-    <div class="hex" id="b3">randomness · —</div><div class="kv" style="margin-top:14px"><span>signed</span><b id="b4">—</b></div><div class="kv"><span>relay</span><b id="b5">—</b></div><div class="kv"><span>rounds since genesis</span><b id="b6">—</b></div></div>
+    <div class="hex" id="b3">randomness · —</div><div class="strip" id="bs"></div><div class="kv" style="margin-top:14px"><span>signed</span><b id="b4">—</b></div><div class="kv"><span>relay</span><b id="b5">—</b></div><div class="kv"><span>rounds since genesis</span><b id="b6">—</b></div></div>
   <div class="card conv rv" style="margin-top:14px"><div class="k">when does it open</div><label class="k" for="cd">pick a time, get its round</label><input class="inp" id="cd" type="datetime-local"><div class="out" id="co">—</div>
     <label class="k" for="cr">or a round, get its time</label><input class="inp" id="cr" inputmode="numeric" placeholder="37018612"><div class="out" id="cro">—</div></div>
 </div></div></section>
 
 <section class="sec" id="board" data-s="wide"><div class="wrap">
-  <div class="head"><div><div class="eyb rv"><b>04</b> the board</div><h2 class="rv">Every call,<br><em>on the record.</em></h2></div><p class="rv">Sealed calls with the wallet that signed them and the round they open at. Opened ones read themselves.</p></div>
+  <div class="head"><div><div class="eyb rv"><b>05</b> the board</div><h2 class="rv">Every call,<br><em>on the record.</em></h2></div><p class="rv">Sealed calls with the wallet that signed them and the round they open at. Opened ones read themselves.</p></div>
   <div class="calls rv" id="calls"><div class="empty">reading the board…</div></div>
   <div class="cta rv"><a class="btn" href="/board">The whole board →</a></div>
 </div></section>
 
 <section class="sec" id="rules" data-s="wide"><div class="wrap">
-  <div class="head"><div><div class="eyb rv"><b>05</b> the rules</div><h2 class="rv">Eight rules.<br><em>No exceptions.</em></h2></div><p class="rv">Written into the page and the server. The same for everyone, the team included.</p></div>
+  <div class="head"><div><div class="eyb rv"><b>06</b> the rules</div><h2 class="rv">Eight rules.<br><em>No exceptions.</em></h2></div><p class="rv">Written into the page and the server. The same for everyone, the team included.</p></div>
   <div class="rules rv">
     <div><span>01</span><b>One call</b><p>Up to 140 characters of text.</p></div>
     <div><span>02</span><b>One round</b><p>Locked to a drand quicknet round, at least an hour and at most two years ahead.</p></div>
@@ -70,7 +88,7 @@
 </div></section>
 
 <section class="sec" id="faq" data-s="wide"><div class="wrap">
-  <div class="head"><div><div class="eyb rv"><b>06</b> questions</div><h2 class="rv">The obvious<br><em>questions.</em></h2></div><p class="rv">Short answers. The <a href="/docs" class="r">docs</a> have the rest.</p></div>
+  <div class="head"><div><div class="eyb rv"><b>07</b> questions</div><h2 class="rv">The obvious<br><em>questions.</em></h2></div><p class="rv">Short answers. The <a href="/docs" class="r">docs</a> have the rest.</p></div>
   <div class="faq rv">
     <details><summary>Can the team read my call early?</summary><p>No. The key to a round doesn't exist until drand signs it. Nobody has it early: not us, not you, not any single operator.</p></details>
     <details><summary>Can I delete a wrong call?</summary><p>No. That's the point. A call you can delete proves nothing.</p></details>

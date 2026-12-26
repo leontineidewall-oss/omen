@@ -1,7 +1,7 @@
 # stitches the shared head, nav and footer into each page
 import os, re
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "1"
+V = "2"
 def head(title, desc, extra=""):
     return f'''<!DOCTYPE html>
 <html lang="en"><head>
