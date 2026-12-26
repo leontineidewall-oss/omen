@@ -1,5 +1,5 @@
 // omen · the board: rows from the server, opened ones decrypted here with the round's public signature
-import { $, api, fmt, open, roundAt, timeOf, sha256 } from "./core.js?v=1";
+import { $, api, fmt, open, roundAt, timeOf, sha256 } from "./core.js?v=2";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const opened = new Map();
 async function read(c){ if (opened.has(c.sha)) return opened.get(c.sha); const p = open(c.ct).then(async t => (await sha256(c.ct)) === c.sha ? t : null).catch(() => null); opened.set(c.sha, p); return p; }

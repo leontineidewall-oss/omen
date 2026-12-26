@@ -1,6 +1,6 @@
 // omen · every page: the world behind it, the live round in the nav, the wallet, the terminal, smooth scroll
-import { World } from "./world.js?v=1";
-import { $, $$, set, fmt, clock, navSolid, reveal, words, glide, term, toast, latest, roundAt, timeOf, connect } from "./core.js?v=1";
+import { World } from "./world.js?v=2";
+import { $, $$, set, fmt, clock, navSolid, reveal, words, glide, term, toast, latest, roundAt, timeOf, connect } from "./core.js?v=2";
 export const low = new URLSearchParams(location.search).has("lowfx") || (navigator.hardwareConcurrency || 8) < 4 || innerWidth <= 700;
 export function shell(o){ o = o || {};
   const W = new World($("#world"), { low, keep: true, state: o.state || document.body.dataset.s || "hero", intro: o.intro }); window.__omen = W; let mx = 0, my = 0;

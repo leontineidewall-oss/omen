@@ -1,7 +1,7 @@
 // omen · home: the intro, the live clock, the converter, the board
-import { $, set, fmt, api, roundAt, timeOf, CHAIN, term, tick } from "./core.js?v=1";
-import { shell } from "./shell.js?v=1";
-import { board, countdowns } from "./calls.js?v=1";
+import { $, set, fmt, api, roundAt, timeOf, CHAIN, term, tick, toast, seal as sealIt, open as openIt, beacon as beaconAt } from "./core.js?v=2";
+import { shell } from "./shell.js?v=2";
+import { board, countdowns } from "./calls.js?v=2";
 const intro = document.documentElement.classList.contains("i");
 const { W, live, onRound } = shell({ intro });
 W.setBand("OMEN · SEALED · ROUND " + roundAt() + " · ");
@@ -31,5 +31,21 @@ const conv2 = () => { const r = +cr.value.replace(/[, ]/g, ""); if (!r || r < 1)
 cd.addEventListener("input", conv); cr.addEventListener("input", conv2); conv(); conv2();
 // board
 const B = $("#calls"); const rb = () => board(B, { max: 6 }); rb(); setInterval(rb, 20000); countdowns(B);
-term.add("goto", "goto why|how|clock|board|rules|faq", a => { const e = document.getElementById(a[0] || ""); if (!e) return "sections: why how clock board rules faq"; e.scrollIntoView({ behavior: "smooth" }); term.close(); });
+term.add("goto", "goto why|live|how|clock|board|rules|faq", a => { const e = document.getElementById(a[0] || ""); if (!e) return "sections: why live how clock board rules faq"; e.scrollIntoView({ behavior: "smooth" }); term.close(); });
 term.add("seal", "open the sealing page", () => { location.href = "/seal"; });
+// 01: the posted call gets edited when it comes into view
+{ const L = $("#lit"); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => L.classList.add("ed"), 700); io.disconnect(); } }), { threshold: .6 }); io.observe(L); }
+// 02: seal one for 30 seconds to a real round, then open it with that round's real signature
+{ const go = $("#dgo"), dt = $("#dt"), ar = $("#dar"), C = 326.7; let busy = false;
+  go.addEventListener("click", async () => { if (busy) return; const txt = dt.value.trim(); if (!txt) return; busy = true; go.disabled = true; $("#do").hidden = true;
+    try { const now = live.b ? live.b.round : roundAt(), R = now + 10, ct = (await sealIt(txt, R)).trim(); W.flip(); term.print("<b>sealed</b> " + term.esc(txt) + " → round " + fmt.num(R));
+      $("#dl").hidden = false; set("dr", fmt.num(R)); $("#dc").textContent = ct; go.textContent = "sealed";
+      await new Promise(res => { const f = () => { const r = live.b ? live.b.round : roundAt(), left = Math.max(0, R - r); set("dn", left); set("dk", left === 1 ? "round to go" : "rounds to go"); set("dla", fmt.num(r)); ar.style.strokeDashoffset = (C * left / 10).toFixed(1); if (left <= 0) return res(); setTimeout(f, 250); }; f(); });
+      set("dk", "opening"); let t = null, tries = 0; while (t == null && tries++ < 8) { try { t = await openIt(ct); } catch (e) { await new Promise(r => setTimeout(r, 1500)); } }
+      if (t == null) throw new Error("drand can't be reached from here right now");
+      const b = await beaconAt(R); $("#do").hidden = false; set("dor", fmt.num(R)); set("dot", "“" + t + "”"); $("#dos").innerHTML = "signature · <b>" + b.signature.slice(0, 24) + "</b>" + b.signature.slice(24, 96) + "…"; set("dn", "✓"); set("dk", "opened"); W.tick(); }
+    catch (e) { toast(e.message || "couldn't seal"); }
+    busy = false; go.disabled = false; go.textContent = "Seal another"; }); }
+// 04: the last six rounds, as drand signs them
+{ const S = $("#bs"), seen = new Map(); const draw = () => { S.innerHTML = [...seen.values()].sort((a, b) => b.round - a.round).slice(0, 6).map(b => "<div><b>" + fmt.num(b.round) + "</b>" + b.randomness.slice(0, 10) + "</div>").join(""); };
+  onRound((b, fresh) => { if (!b) return; if (!seen.size) Promise.all([1, 2, 3, 4, 5].map(i => beaconAt(b.round - i).catch(() => null))).then(l => { l.forEach(x => x && seen.set(x.round, x)); draw(); }); if (fresh) { seen.set(b.round, b); draw(); } }); }

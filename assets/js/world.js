@@ -60,6 +60,7 @@ export class World {
   setBand(txt){ const x = this.bandC.getContext("2d"); x.clearRect(0, 0, 4096, 96); x.font = "500 46px JB, monospace"; x.textBaseline = "middle"; let cx = 10; while (cx < 4096) { for (const ch of txt) { x.fillStyle = /[0-9]/.test(ch) ? "rgba(255,230,215,1)" : "rgba(233,190,140,.7)"; x.fillText(ch, cx, 50); cx += 29; } } this.bandT.needsUpdate = true; }
   go(n){ if (this.states[n]) this.target = n; }
   tick(){ this.pulseT = performance.now(); }
+  flip(){ this.flipT = performance.now(); this.pulseT = this.flipT + 700; }
   resize(){ const w = innerWidth, h = innerHeight; this.R.setSize(w, h, false); this.C.setSize(w, h); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.w = w; this.h = h; if (this.bloom) this.bloom.resolution.set(w / 2, h / 2); }
   frame(now, mx, my){ now = now || performance.now(); const dt = Math.min(.05, (now - this.last) / 1000), t = (now - this.t0) / 1000; this.last = now; const S = this.states[this.target], st = this.st, k = 1 - Math.pow(.035, dt), mob = this.w <= 820;
     ["shift", "z", "y", "ry", "dim"].forEach(n => { st[n] = lerp(st[n], n === "shift" && mob ? 0 : S[n], k); });
@@ -69,7 +70,7 @@ export class World {
     const pk = Math.max(0, 1 - (now - this.pulseT) / 900); this.pulseM.uniforms.uO.value = pk * 1.4; this.pulse.scale.setScalar(1 + (1 - pk) * .25);
     const P = this.streamG.attributes.position.array; this.grains.forEach((g, i) => { const f = (g.ph + t * g.sp * .55) % 1; P[i * 3] = g.x * (1 + f * 2); P[i * 3 + 1] = lerp(this.streamTop, this.streamBot, f * f); P[i * 3 + 2] = g.z * (1 + f * 2); }); this.streamG.attributes.position.needsUpdate = true;
     this.ringsG.children.forEach(g => { g.rotation.z += g.userData.sp * dt; }); this.dust.rotation.y = Math.sin(t * .03) * .1; this.dust.position.y = Math.sin(t * .2) * .08;
-    this.G.rotation.y = st.ry + t * .06 + (mx || 0) * .15; this.G.position.y = Math.sin(t * .5) * .03;
+    this.G.rotation.y = st.ry + t * .06 + (mx || 0) * .15; const fp = this.flipT ? clamp((now - this.flipT) / 1500, 0, 1) : 1, fe = fp < .5 ? 4 * fp * fp * fp : 1 - Math.pow(-2 * fp + 2, 3) / 2, fa = fe * Math.PI * 2, fc = 1.05; this.G.rotation.z = fa; const pv = (this._pv || (this._pv = new THREE.Vector3())).set(0, fc, 0).applyEuler(this.G.rotation); this.G.position.set(-pv.x, Math.sin(t * .5) * .03 + fc - pv.y, -pv.z);
     this.cam.position.set((mx || 0) * .3, st.y + (my || 0) * .15, st.z * (mob ? 1.3 : 1)); this.cam.lookAt(0, 1.05, 0); this.cam.setViewOffset(this.w, this.h, -st.shift * this.w, mob ? -this.h * .1 : 0, this.w, this.h);
     this.C.render(); }
   snapshot(){ this.C.render(); return this.cv.toDataURL("image/png"); } }

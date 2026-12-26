@@ -1,7 +1,7 @@
 // omen · the board page
-import { $, set, fmt, api, roundAt, timeOf } from "./core.js?v=1";
-import { shell } from "./shell.js?v=1";
-import { board, countdowns } from "./calls.js?v=1";
+import { $, set, fmt, api, roundAt, timeOf } from "./core.js?v=2";
+import { shell } from "./shell.js?v=2";
+import { board, countdowns } from "./calls.js?v=2";
 const { W } = shell(); W.setBand("BOARD · ROUND " + roundAt() + " · ");
 const B = $("#calls"); let next = null;
 const run = async () => { await board(B, { max: 100 }); try { const j = await api("calls"); if (!j.live) { ["s1", "s2", "s3"].forEach(i => set(i, "—")); return; } const now = roundAt(), c = j.calls || [], s = c.filter(x => x.round > now - 1);
