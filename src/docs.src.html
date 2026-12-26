@@ -1,0 +1,45 @@
+<!--omen · docs|OMEN(7): how sealed calls work, what's public, what stays hidden, and the honest limits.-->
+<body data-s="wide">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<!--NAV-->
+<main class="app"><div class="wrap" style="max-width:900px">
+  <div class="eyb rv"><b>OMEN(7)</b> sealed calls</div>
+  <h2 class="rv" style="margin-bottom:40px">The manual.</h2>
+  <div class="card rv doc">
+<h3>NAME</h3><p>omen · seal a call to a future drand round. Nobody can read it before that round. Anyone can read it after.</p>
+<h3>THE CLOCK</h3><p>drand quicknet, run by the League of Entropy. A new round every 3 seconds since genesis at 2023-08-23 15:09:27 UTC.</p>
+<pre class="ct">chain    52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971
+scheme   bls-unchained-g1-rfc9380
+round    floor((t - 1692803367) / 3) + 1</pre>
+<h3>SEQUENCE</h3>
+<pre class="ct">YOU                    BROWSER                 OMEN                 DRAND
+ |  write call            |                       |                     |
+ |----------------------->|                       |                     |
+ |                        |  tlock encrypt to R   |                     |
+ |                        |  (chain public key)   |                     |
+ |  sign sha256 + R       |                       |                     |
+ |<-----------------------|                       |                     |
+ |                        |  ct + wallet + sig    |                     |
+ |                        |---------------------->|  check R, sig, dup  |
+ |                        |                       |  store on the board |
+ |         . . . time passes until round R is signed . . .              |
+ |                        |  get beacon R         |                     |
+ |                        |-------------------------------------------->|
+ |                        |  signature = the key  |                     |
+ |                        |  decrypt, show call   |                     |</pre>
+<h3>WHAT STAYS HIDDEN</h3><p>The text of a call, until its round. Not the team, not the server and not you can read it early: the key for round R doesn't exist until the drand network signs R.</p>
+<h3>WHAT IS PUBLIC</h3><p>That a call exists, the wallet that signed it, its SHA-256, the round it opens at and when it was posted.</p>
+<h3>THE BOARD CHECKS</h3><p>The sealed text parses as a tlock file for quicknet. Its round is at least an hour and at most two years ahead. The wallet's ed25519 signature over <span class="mono r">omen:v1:&lt;sha256&gt;:&lt;round&gt;</span> verifies. The same call can't be posted twice.</p>
+<h3>OPENING ELSEWHERE</h3><p>A sealed call is a standard age file with a tlock stanza. Any tlock tool for quicknet opens it once its round is signed, with or without this site.</p>
+<h3>HONEST LIMITS</h3><p>A sealed call proves when it was made, not that it was right. Someone can seal many calls and only show the one that lands: on the board every call from a wallet stays visible, so check the whole wallet. If drand stopped, calls sealed to later rounds would stay sealed. The board's store is run by OMEN; the cryptography isn't.</p>
+<h3>$OMEN</h3><p>At launch, posting to the board costs $OMEN: 80% burned, 20% to the treasury. Sealing in the browser stays free. Not financial advice.</p>
+<h3>API</h3><pre class="ct">GET  /api/omen?a=calls    the board
+GET  /api/omen?a=config   launch, board, chain
+GET  /api/omen?a=slot     solana slot
+GET  /api/omen?a=sol      SOL price (Jupiter)
+POST /api/omen?a=post     { ct, wallet, sig }</pre>
+  </div>
+</div></main>
+<!--FOOT-->
+<script type="module" src="/assets/js/page.js?v=V"></script>
+</body></html>

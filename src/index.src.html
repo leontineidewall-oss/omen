@@ -1,0 +1,88 @@
+<!--omen · sealed calls on Solana|Call it now. Prove it later. OMEN seals your call with drand timelock encryption: nobody can read it, edit it or delete it before its round arrives.-->
+<body data-s="hero">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<div id="intro" hidden><div class="bk"></div><div class="ln" data-at=".08">Call it now.</div><div class="ln" data-at=".46"><em>Prove it later.</em></div><button class="btn sm skip" id="skip">skip</button></div>
+<!--NAV-->
+<main>
+<section class="hero" id="top" data-s="hero"><div class="wrap"><div class="in1">
+  <span class="pill live rv"><i class="dot" id="hd"></i><span id="hlive">reading the clock…</span></span>
+  <h1 class="rv">Sealed calls<br>on <em>Solana.</em></h1>
+  <p class="tag2 rv">Call it now. <em>Prove it later.</em></p>
+  <p class="lede rv">Write your call. It's locked to a future <b>drand</b> round in your browser. Nobody can read it, edit it or delete it, <b>you included</b>, until the world's public clock signs that round.</p>
+  <div class="cta rv"><a class="btn p" href="/seal">Seal a call</a><a class="btn" href="#clock">See the clock →</a></div>
+  <div class="cells rv"><div><div class="k">drand round</div><div class="val" id="c1">—</div><div class="sub">quicknet, live</div></div><div><div class="k">next round in</div><div class="val" id="c2">—</div><div class="sub">every 3 seconds</div></div><div><div class="k">solana slot</div><div class="val" id="c3">—</div><div class="sub">mainnet</div></div><div><div class="k">sol</div><div class="val" id="c4">—</div><div class="sub">price now</div></div></div>
+  <div class="cue rv">scroll · or press / for the terminal</div>
+</div></div></section>
+
+<section class="sec" id="why" data-s="left"><div class="wrap"><div class="half rgt">
+  <div class="eyb rv"><b>01</b> post vs seal</div>
+  <h2 class="rv">Same call.<br><em>Two receipts.</em></h2>
+  <p class="lede rv" style="margin:20px 0 30px">A post can be edited, deleted or screenshotted after the fact. A sealed call can't be any of those.</p>
+  <div class="card rcpt lit rv" style="margin-bottom:14px"><span class="stamp">POSTED</span><h3>A normal call</h3><p>a post, a chat message, a screenshot</p>
+    <div class="ln2"><span>edit it later</span><span class="tag bad">yes</span></div><div class="ln2"><span>delete it when it's wrong</span><span class="tag bad">yes</span></div><div class="ln2"><span>fake one after the pump</span><span class="tag bad">easy</span></div><div class="ln2"><span>proof it came first</span><span class="tag mu">none</span></div></div>
+  <div class="card rcpt sealed rv"><span class="stamp">SEALED</span><h3>A sealed call</h3><p>locked to a drand round, signed by your wallet</p>
+    <div class="ln2"><span>edit it later</span><span class="tag ok">never</span></div><div class="ln2"><span>delete it</span><span class="tag ok">no</span></div><div class="ln2"><span>read before its round</span><span class="tag ok">nobody</span></div><div class="ln2"><span>proof it came first</span><span class="tag ok">round + wallet signature</span></div></div>
+</div></div></section>
+
+<section class="sec" id="how" data-s="wide"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>02</b> how it works</div><h2 class="rv">Three moves.<br><em>That's a call.</em></h2></div><p class="rv">No server holds a key. The lock is the future signature of drand, a public network of independent operators.</p></div>
+  <div class="steps">
+    <div class="card step rv"><span class="n">01 · write</span><h3>Say it</h3><p>Up to 140 characters. A ticker, a price, a date. Pick when it opens: an hour from now or two years.</p>
+      <svg viewBox="0 0 300 70"><rect x="4" y="14" width="292" height="42" rx="9" fill="none" stroke="#cdbcc0" stroke-opacity=".35"/><text x="18" y="40" fill="#f6eee8" font-family="JB" font-size="13">$XYZ 10x by march</text><rect x="168" y="27" width="1.6" height="17" fill="#ff2e5b"/></svg>
+      <div class="tags"><div>where it's written<span class="tag mu">your browser</span></div></div></div>
+    <div class="card step rv"><span class="n">02 · seal</span><h3>Lock it</h3><p>Encrypted to a drand round with timelock encryption, signed by your wallet, posted to the board.</p>
+      <svg viewBox="0 0 300 70"><rect x="4" y="14" width="150" height="42" rx="9" fill="rgba(255,46,91,.08)" stroke="#ff2e5b" stroke-opacity=".6"/><text x="16" y="40" fill="#ff8aa6" font-family="JB" font-size="11">YWdlLWVuY3J5cHRp…</text><path d="M164 35h50" stroke="#e9cfa4" stroke-dasharray="3 4"/><text x="222" y="31" fill="#e9cfa4" font-family="JB" font-size="10">round</text><text x="222" y="46" fill="#f6eee8" font-family="JB" font-size="11">37,018,612</text></svg>
+      <div class="tags"><div>that you called something<span class="tag ok">public</span></div><div>what you called<span class="tag ok">sealed</span></div></div></div>
+    <div class="card step rv"><span class="n">03 · open</span><h3>Prove it</h3><p>When drand signs that round, the signature is the key. Anyone can open it. Nobody could before.</p>
+      <svg viewBox="0 0 300 70"><circle cx="34" cy="35" r="20" fill="none" stroke="#e9cfa4" stroke-opacity=".8"/><path d="M34 22v13l9 6" stroke="#ff2e5b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M64 35h40" stroke="#e9cfa4" stroke-dasharray="3 4"/><text x="114" y="40" fill="#f6eee8" font-family="IS" font-size="18">“$XYZ 10x by march”</text></svg>
+      <div class="tags"><div>who opens it<span class="tag ok">anyone</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="clock" data-s="right"><div class="wrap"><div class="half">
+  <div class="eyb rv"><b>03</b> the clock</div>
+  <h2 class="rv">The clock<br><em>is public.</em></h2>
+  <p class="lede rv" style="margin:20px 0 28px">drand quicknet, run by the League of Entropy, signs a new round every 3 seconds. Every call is locked to one of them.</p>
+  <div class="card rv"><div class="bigr"><small>latest round</small><span id="b1">—</span></div><div class="bar"><i id="b2"></i></div>
+    <div class="hex" id="b3">randomness · —</div><div class="kv" style="margin-top:14px"><span>signed</span><b id="b4">—</b></div><div class="kv"><span>relay</span><b id="b5">—</b></div><div class="kv"><span>rounds since genesis</span><b id="b6">—</b></div></div>
+  <div class="card conv rv" style="margin-top:14px"><div class="k">when does it open</div><label class="k" for="cd">pick a time, get its round</label><input class="inp" id="cd" type="datetime-local"><div class="out" id="co">—</div>
+    <label class="k" for="cr">or a round, get its time</label><input class="inp" id="cr" inputmode="numeric" placeholder="37018612"><div class="out" id="cro">—</div></div>
+</div></div></section>
+
+<section class="sec" id="board" data-s="wide"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>04</b> the board</div><h2 class="rv">Every call,<br><em>on the record.</em></h2></div><p class="rv">Sealed calls with the wallet that signed them and the round they open at. Opened ones read themselves.</p></div>
+  <div class="calls rv" id="calls"><div class="empty">reading the board…</div></div>
+  <div class="cta rv"><a class="btn" href="/board">The whole board →</a></div>
+</div></section>
+
+<section class="sec" id="rules" data-s="wide"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>05</b> the rules</div><h2 class="rv">Eight rules.<br><em>No exceptions.</em></h2></div><p class="rv">Written into the page and the server. The same for everyone, the team included.</p></div>
+  <div class="rules rv">
+    <div><span>01</span><b>One call</b><p>Up to 140 characters of text.</p></div>
+    <div><span>02</span><b>One round</b><p>Locked to a drand quicknet round, at least an hour and at most two years ahead.</p></div>
+    <div><span>03</span><b>Sealed here</b><p>Encrypted in your browser. The plain text never leaves it.</p></div>
+    <div><span>04</span><b>Signed</b><p>Your wallet signs the call's SHA-256 and round. Nobody can post in your name.</p></div>
+    <div><span>05</span><b>No edits</b><p>A sealed call can't change. A new call is a new call.</p></div>
+    <div><span>06</span><b>No deletes</b><p>Once on the board, it stays. Wrong calls stay wrong.</p></div>
+    <div><span>07</span><b>Opens itself</b><p>When the round is signed, anyone can read it. No key, no button.</p></div>
+    <div><span>08</span><b>The burn</b><p>At launch, posting costs $OMEN: 80% burned, 20% to the treasury.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" data-s="wide"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>06</b> questions</div><h2 class="rv">The obvious<br><em>questions.</em></h2></div><p class="rv">Short answers. The <a href="/docs" class="r">docs</a> have the rest.</p></div>
+  <div class="faq rv">
+    <details><summary>Can the team read my call early?</summary><p>No. The key to a round doesn't exist until drand signs it. Nobody has it early: not us, not you, not any single operator.</p></details>
+    <details><summary>Can I delete a wrong call?</summary><p>No. That's the point. A call you can delete proves nothing.</p></details>
+    <details><summary>What if this site goes down?</summary><p>Keep your sealed text. Any tlock tool can open it once the round is signed, with or without OMEN.</p></details>
+    <details><summary>Why drand?</summary><p>It's a public randomness network run by independent operators, live since 2020. Its rounds are on a fixed schedule, so a round number is a date.</p></details>
+    <details><summary>What does it cost?</summary><p>Sealing is free in your browser. At launch, posting to the board burns $OMEN.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. A call is someone's opinion, sealed. It proves when it was made, not that it was right.</p></details>
+  </div>
+</div></section>
+
+<section class="end" id="end" data-s="close"><div class="wrap"><h2 class="rv">Call it now.<br><em>Prove it later.</em></h2><div class="cta rv"><a class="btn p" href="/seal">Seal a call</a><a class="btn" href="#top">Back to the top</a></div></div></section>
+</main>
+<!--FOOT-->
+<script type="module" src="/assets/js/home.js?v=V"></script>
+</body></html>

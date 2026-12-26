@@ -1,0 +1,35 @@
+<!--omen · seal a call|Write a call, lock it to a future drand round in your browser, sign it, post it. Nobody can read it before that round.-->
+<body data-s="seal">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<!--NAV-->
+<main class="app"><div class="wrap">
+  <div class="eyb rv"><b>seal</b> write · lock · post</div>
+  <h2 class="rv" style="margin-bottom:34px">Seal a call.</h2>
+  <div class="grid2" style="max-width:1100px">
+    <div class="card rv">
+      <div class="k">01 · your call</div>
+      <textarea class="inp" id="txt" maxlength="140" placeholder="$XYZ 10x by march" style="margin-top:10px"></textarea><div class="count"><span id="n">0</span>/140</div>
+      <div class="k" style="margin-top:14px">02 · opens in</div>
+      <div class="chips" id="chips"><button class="chip" data-h="1">1 hour</button><button class="chip" data-h="24">1 day</button><button class="chip on" data-h="168">7 days</button><button class="chip" data-h="720">30 days</button><button class="chip" data-h="2160">90 days</button><button class="chip" data-h="0">pick a date</button></div>
+      <input class="inp" id="when" type="datetime-local" style="margin-top:10px" hidden>
+      <div class="out" id="at">—</div>
+      <div class="row"><button class="btn rb" id="go" disabled>Seal it</button><span class="note" id="gn">sealed in this browser. the text never leaves it.</span></div>
+    </div>
+    <div class="card rv" id="res">
+      <div class="k">03 · the sealed call</div>
+      <pre class="ct" id="ct" style="margin-top:10px">nothing sealed yet</pre>
+      <div class="kv"><span>round</span><b id="r1">—</b></div><div class="kv"><span>opens</span><b id="r2">—</b></div><div class="kv"><span>sha-256</span><b id="r3" style="font-size:11px">—</b></div>
+      <div class="row"><button class="btn sm" id="cp" disabled>copy</button><button class="btn sm" id="dl" disabled>download .age</button><button class="btn sm p" id="post" disabled>sign and post to the board</button></div>
+      <div class="note" id="pn">keep the sealed text. it opens on its round with or without this site.</div>
+    </div>
+  </div>
+  <div class="eyb rv" style="margin-top:90px"><b>open</b> any sealed call</div>
+  <h2 class="rv" style="margin-bottom:30px">Open a call.</h2>
+  <div class="card rv" style="max-width:1100px"><div class="k">paste a sealed call</div>
+    <textarea class="inp mono" id="oin" style="margin-top:10px;font:500 12px/1.55 var(--mo);min-height:150px" placeholder="-----BEGIN AGE ENCRYPTED FILE-----"></textarea>
+    <div class="row"><button class="btn" id="ogo" disabled>Open it</button><span class="note" id="on">—</span></div>
+    <div class="opened" id="oout" hidden></div></div>
+</div></main>
+<!--FOOT-->
+<script type="module" src="/assets/js/seal.js?v=V"></script>
+</body></html>

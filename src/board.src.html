@@ -1,0 +1,12 @@
+<!--omen · the board|Every sealed call, the wallet that signed it and the round it opens at. Opened calls read themselves.-->
+<body data-s="wide">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<!--NAV-->
+<main class="app"><div class="wrap">
+  <div class="head" style="margin-bottom:34px"><div><div class="eyb rv"><b>board</b> every call on the record</div><h2 class="rv">The board.</h2></div><p class="rv">Sealed calls stay sealed until their round. Then this page fetches the round's signature and opens them here, in your browser.</p></div>
+  <div class="cells rv" style="margin:0 0 26px;max-width:none"><div><div class="k">calls</div><div class="val" id="s1">—</div><div class="sub">on the board</div></div><div><div class="k">still sealed</div><div class="val" id="s2">—</div><div class="sub">waiting on their round</div></div><div><div class="k">opened</div><div class="val" id="s3">—</div><div class="sub">readable by anyone</div></div><div><div class="k">next to open</div><div class="val" id="s4">—</div><div class="sub" id="s4s">—</div></div></div>
+  <div class="calls rv" id="calls"><div class="empty">reading the board…</div></div>
+</div></main>
+<!--FOOT-->
+<script type="module" src="/assets/js/board.js?v=V"></script>
+</body></html>
