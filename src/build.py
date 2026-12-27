@@ -1,12 +1,12 @@
 # stitches the shared head, nav and footer into each page
 import os, re
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "2"
+V = "3"
 def head(title, desc, extra=""):
     return f'''<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#060307">
+<title>omen</title><meta name="description" content="{desc}"><meta name="theme-color" content="#060307">
 <link rel="icon" href="/favicon.svg?v={V}" type="image/svg+xml"><link rel="icon" href="/favicon.png?v={V}" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
